@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Preferences icon: green triangulated cube from the Mesh workbench icon set -->
+  <g transform="translate(32,32) scale(1.9) translate(-19,-23)">
+    <g transform="matrix(-1,0,0,1,6.8546294,18.781361)">
+      <path d="m -12.145372,2.218639 -12,-4 0,15.999999 12,4 z" fill="#4e9a06" stroke="none"/>
+      <path d="M -12.145372,16.218638 -26.145371,10.218639" fill="none" stroke="#73d216" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"/>
+      <path d="m 1.8546294,-4.781361 -14.0000014,7 0,15.999999 14.0000014,-7.999999 z" fill="#73d216" stroke="none"/>
+      <path d="m -14.145372,2.218639 0,13.999999" fill="none" stroke="#73d216" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"/>
+      <path d="m -26.145371,-3.781361 14,-6 14.0000004,6 -14.0000014,6 z" fill="#8ae234" stroke="#172a04" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="m -24.145371,-1.781361 0,14" fill="none" stroke="#73d216" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"/>
+      <path d="m -25.145371,-3.781361 27.0000004,0" fill="none" stroke="#172a04" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="m -26.145371,-1.781361 13.999999,6" fill="none" stroke="#73d216" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"/>
+      <path d="m -26.145371,-3.781361 14,22" fill="none" stroke="#172a04" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="m -12.145372,2.218639 -13.999999,-6 0,16 13.999999,5.999999 z" fill="none" stroke="#172a04" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round"/>
+      <path d="M -12.145372,16.218638 1.8546294,9.218639" fill="none" stroke="#8ae234" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"/>
+      <path d="m -0.1453706,9.218639 0,-11" fill="none" stroke="#8ae234" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"/>
+      <path d="m 1.8546294,-1.781361 -14.0000014,6" fill="none" stroke="#8ae234" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"/>
+      <path d="m -10.14537,16.218638 0,-13.999999" fill="none" stroke="#8ae234" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"/>
+      <path d="m 1.8546294,-3.781361 -14.0000014,6 0,15.999999 14.0000014,-7.999999 z" fill="none" stroke="#172a04" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round"/>
+      <path d="m -12.145372,2.218639 14.0000014,8" fill="none" stroke="#172a04" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+  </g>
+</svg>
