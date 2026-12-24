@@ -126,6 +126,34 @@
     </widget>
    </item>
    <item>
+    <widget class="QGroupBox" name="groupBoxPartDesign">
+     <property name="title">
+      <string>PartDesign</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayoutPartDesign">
+      <item>
+       <widget class="Gui::PrefCheckBox" name="checkAskOnBodyMismatch">
+        <property name="toolTip">
+         <string>Ask what to mesh when a visible feature is after the Body's Tip.</string>
+        </property>
+        <property name="text">
+         <string>Ask when a visible feature is after the Body's Tip</string>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+        <property name="prefEntry" stdset="0">
+         <cstring>AskOnBodyMismatch</cstring>
+        </property>
+        <property name="prefPath" stdset="0">
+         <cstring>Mod/QuickMeshExport</cstring>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
     <spacer name="verticalSpacer">
      <property name="orientation">
       <enum>Qt::Vertical</enum>

@@ -30,8 +30,10 @@ restart:
 2. Click **Quick Mesh Export** in the toolbar (available in every workbench).
 3. Pick a save destination in the dialog; the default name is `<label>.stl`.
 
+If a visible feature is after the body's Tip, a dialog asks whether to mesh
+the body up to its Tip or that feature.
 Mesh quality and face colors can be adjusted in Edit -> Preferences -> Quick
-Mesh Export.
+Mesh Export. There you can also disable the question above.
 Optionally bind a keyboard shortcut via Tools -> Customize -> Keyboard.
 
 ## License

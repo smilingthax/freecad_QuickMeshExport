@@ -2,8 +2,8 @@
 <package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
   <name>Quick Mesh Export</name>
   <description>Convert the selected part to a mesh and save it with a save dialog, using the Mesh workbench default tessellation.</description>
-  <version>0.1.0</version>
-  <date>2026-12-23</date>
+  <version>0.2.0</version>
+  <date>2026-12-24</date>
   <maintainer>smilingthax</maintainer>
   <license file="LICENSE">Unlicense</license>
   <url type="repository" branch="main">https://github.com/smilingthax/freecad_QuickMeshExport</url>

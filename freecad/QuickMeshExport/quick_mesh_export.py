@@ -19,6 +19,7 @@ MESHING_PREF_PATH = "User parameter:BaseApp/Preferences/Mod/Mesh/Meshing/Standar
 DEFAULT_LINEAR_DEFLECTION = 0.1
 DEFAULT_ANGULAR_DEFLECTION = 30.0
 DEFAULT_RELATIVE = False
+DEFAULT_ASK_ON_BODY_MISMATCH = True
 
 ADDON_PREF_PATH = "User parameter:BaseApp/Preferences/Mod/QuickMeshExport"
 
@@ -74,6 +75,12 @@ def apply_face_colors():
     return FreeCAD.ParamGet(ADDON_PREF_PATH).GetBool("ApplyFaceColors", False)
 
 
+def ask_on_body_mismatch():
+    """Return whether to ask when a Body shows a non-tip feature."""
+    addon = FreeCAD.ParamGet(ADDON_PREF_PATH)
+    return addon.GetBool("AskOnBodyMismatch", DEFAULT_ASK_ON_BODY_MISMATCH)
+
+
 def _face_colors(obj):
     """Return obj's per-face RGB colors, or [] when unavailable."""
     view = getattr(obj, "ViewObject", None)
@@ -93,6 +100,29 @@ def shape_of(obj):
     if shape is None or shape.isNull():
         return None
     return shape
+
+
+def is_solid_feature(obj):
+    """Return whether obj is a solid feature, like Body::isSolidFeature."""
+    if not obj.isDerivedFrom("PartDesign::Feature"):
+        return False
+    if obj.isDerivedFrom("PartDesign::Transformed"):
+        return len(getattr(obj, "Originals", [])) > 0
+    return True
+
+
+def body_mismatch_features(body):
+    """Return visible solid features of body that are not its Tip."""
+    tip = getattr(body, "Tip", None)
+    if tip is None:
+        return []
+    return [
+        obj
+        for obj in body.Group
+        if is_solid_feature(obj)
+        and obj is not tip
+        and getattr(obj, "Visibility", False)
+    ]
 
 
 def mesh_from_shape(shape, obj=None):
@@ -140,6 +170,32 @@ def _main_window():
     import FreeCADGui
 
     return FreeCADGui.getMainWindow()
+
+
+def choose_body_object(body):
+    """Return the object to export for a PartDesign Body, None if cancelled."""
+    if not ask_on_body_mismatch():
+        return body
+    others = body_mismatch_features(body)
+    if not others:
+        return body
+    QtWidgets = _qt_widgets()
+    items = ["Body up to Tip ({})".format(body.Tip.Label)]
+    for obj in others:
+        items.append("{} (visible, not Tip)".format(obj.Label))
+    message = (
+        "Body '{}' shows features that are not its Tip. What should be "
+        "meshed?"
+    ).format(body.Label)
+    text, ok = QtWidgets.QInputDialog.getItem(
+        _main_window(), "Quick Mesh Export", message, items, 0, False
+    )
+    if not ok:
+        return None
+    index = items.index(text)
+    if index == 0:
+        return body
+    return others[index - 1]
 
 
 def _ask_save_path(obj):
@@ -192,6 +248,10 @@ class QuickMeshExportCommand:
             return
 
         obj = candidates[0]
+        if obj.isDerivedFrom("PartDesign::Body"):
+            obj = choose_body_object(obj)
+            if obj is None:
+                return
         if len(candidates) > 1:
             FreeCAD.Console.PrintWarning(
                 "Quick Mesh Export: multiple shapes selected; exporting '{}'\n".format(
